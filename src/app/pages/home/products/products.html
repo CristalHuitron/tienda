@@ -1,0 +1,55 @@
+<div class="container mx-auto p-6">
+  <div class="overflow-x-auto bg-white rounded-xl shadow-md border border-gray-150">
+    <table class="min-w-full divide-y divide-gray-200 text-left text-sm text-gray-600">
+
+      <thead class="bg-gray-50 text-xs uppercase tracking-wider text-gray-700">
+        <tr>
+          <th class="px-6 py-4 font-semibold">ID</th>
+          <th class="px-6 py-4 font-semibold">Nombre</th>
+          <th class="px-6 py-4 font-semibold">Rol / Puesto</th>
+          <th class="px-6 py-4 font-semibold">Estado</th>
+          <th class="px-6 py-4 font-semibold text-center">Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody class="divide-y divide-gray-200 bg-white">
+        @for (usuario of usuarios; track usuario.id) {
+          <tr class="transition-colors hover:bg-gray-50">
+            <td class="whitespace-nowrap px-6 py-4 font-medium text-gray-900">
+              #{{ usuario.id }}
+            </td>
+            <td class="whitespace-nowrap px-6 py-4">
+              {{ usuario.nombre }}
+            </td>
+            <td class="whitespace-nowrap px-6 py-4">
+              {{ usuario.rol }}
+            </td>
+            <td class="whitespace-nowrap px-6 py-4">
+              <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
+                [ngClass]="usuario.estado === 'Activo' ? 'bg-green-100 text-green-800' : 'bg-shadow-sm bg-gray-100 text-gray-600'">
+                {{ usuario.estado }}
+              </span>
+            </td>
+            <td class="whitespace-nowrap px-6 py-4 text-center">
+              <button
+                (click)="editarUsuario(usuario)"
+                class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke-currentColor="white" class="w-3.5 h-3.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                </svg>
+                Editar
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="px-6 py-10 text-center text-gray-400">
+              No hay usuarios registrados.
+            </td>
+          </tr>
+        }
+      </tbody>
+
+    </table>
+  </div>
+</div>
